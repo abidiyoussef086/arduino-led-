@@ -1,0 +1,32 @@
+# Arduino build output
+build/
+*.hex
+*.elf
+*.map
+
+# Arduino IDE temp files
+*.bak
+*~
+
+# PlatformIO
+.pio/
+.pioenvs/
+.piolibdeps/
+
+# VS Code
+.vscode/
+
+# macOS
+.DS_Store
+.AppleDouble
+.LSOverride
+
+# Windows
+Thumbs.db
+Desktop.ini
+
+# Linux
+*~
+
+# Logs
+*.log

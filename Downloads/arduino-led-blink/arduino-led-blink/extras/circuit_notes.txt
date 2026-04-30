@@ -1,0 +1,34 @@
+CIRCUIT & TROUBLESHOOTING NOTES
+================================
+
+LED not lighting up?
+--------------------
+1. Check polarity — the longer leg of the LED is the anode (+) and must
+   face the Arduino pin side, not GND.
+2. Verify your resistor value — use a multimeter or the color band chart.
+3. Make sure the correct port and board are selected in Arduino IDE.
+4. Try the built-in LED first (pin 13) to confirm the sketch uploads correctly.
+
+LED too dim?
+------------
+- Lower your resistor value (e.g., go from 330Ω to 220Ω or 150Ω).
+- Do not go below ~68Ω on a 5V supply or you risk burning the LED.
+
+LED too bright / getting hot?
+------------------------------
+- Increase your resistor value (e.g., go from 100Ω to 220Ω or 330Ω).
+
+Changing blink speed at runtime (advanced)?
+-------------------------------------------
+- Read a potentiometer value with analogRead() and map it to a delay range:
+    int pot = analogRead(A0);
+    int blinkDelay = map(pot, 0, 1023, 100, 2000);
+    delay(blinkDelay);
+
+Compatible boards tested
+-------------------------
+- Arduino Uno R3
+- Arduino Nano (ATmega328P)
+- Arduino Mega 2560
+- Arduino Nano Every
+- Arduino MKR Zero (use 3.3V-safe resistors)
